@@ -226,6 +226,9 @@ const pageDescription = `Free Spanish, Swedish and German phrases for travelers:
       </p>
       <div class="tier-grid reveal">
         <div class="tier-card">
+          <div class="tier-shot">
+            <img src="/images/home/read.webp" width="720" height="593" loading="lazy" decoding="async" alt="A scenario page: the bartender asks ¿De barril o de botella?, two answers to give, and what they say back, each with a play button" />
+          </div>
           <span class="tier-badge">Read</span>
           <h3>Read the whole scenario</h3>
           <p>
@@ -240,6 +243,9 @@ const pageDescription = `Free Spanish, Swedish and German phrases for travelers:
           <LangMenu path="/scenarios" label="Browse scenarios" variant="secondary" />
         </div>
         <div class="tier-card tier-card--highlight">
+          <div class="tier-shot">
+            <img src="/images/home/practice.webp" width="720" height="929" loading="lazy" decoding="async" alt="A practice question: the bartender asks ¿Rubia o tostada?, with four answers to choose from" />
+          </div>
           <span class="tier-badge tier-badge--accent">Practice</span>
           <h3>Drill it before you fly</h3>
           <p>
@@ -254,6 +260,9 @@ const pageDescription = `Free Spanish, Swedish and German phrases for travelers:
           <LangMenu path="/practice" label="Start practicing free" variant="primary" />
         </div>
         <div class="tier-card">
+          <div class="tier-shot">
+            <img src="/images/home/talk.webp" width="720" height="572" loading="lazy" decoding="async" alt="A Talk conversation at a bar: ¿Qué vas a tomar?, Una caña, porfa, and the bartender's replies" />
+          </div>
           <span class="tier-badge tier-badge--talk">Talk</span>
           <h3>Hold the conversation</h3>
           <p>
@@ -1004,13 +1013,70 @@ const pageDescription = `Free Spanish, Swedish and German phrases for travelers:
   }
 
   .tier-card {
+    --tier-pad: clamp(1.75rem, 2.5vw, 2.5rem);
     text-align: left;
     background: var(--color-card);
     border: 1px solid var(--color-border);
-    border-radius: 16px;
-    padding: clamp(1.75rem, 2.5vw, 2.5rem);
+    border-radius: 20px;
+    padding: var(--tier-pad);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+  }
+
+  /*
+   * The product itself, at the top of each card: a real screenshot in a warm
+   * window, cut off at a fixed height and fading into the card, so the three
+   * line up whatever each screenshot's height. Edge to edge of the card, so
+   * the window reaches out over the card's padding.
+   */
+  .tier-shot {
+    position: relative;
+    height: clamp(13.5rem, 19vw, 18.5rem);
+    margin: calc(-1 * var(--tier-pad)) calc(-1 * var(--tier-pad)) 1.35rem;
+    padding: 1.35rem 1.35rem 0;
+    background: linear-gradient(170deg, #fff3e9, #ffe6d5);
+    overflow: hidden;
+  }
+
+  .tier-shot img {
+    display: block;
+    width: 100%;
+    /* In a card wider than the screenshot was taken at (Talk at full width,
+       between phone and wide), it stays at its own size, centered, instead
+       of blowing up. */
+    max-width: 26rem;
+    margin-inline: auto;
+    height: auto;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 10px 30px rgba(36, 22, 16, 0.12);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tier-shot::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.5rem;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--color-card));
+    pointer-events: none;
+  }
+
+  /* A small lift on hover: the card reads as a way in. */
+  .tier-card:hover .tier-shot img {
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tier-shot img {
+      transition: none;
+    }
+
+    .tier-card:hover .tier-shot img {
+      transform: none;
+    }
   }
 
   .tier-card--highlight {
