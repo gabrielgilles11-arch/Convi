@@ -468,6 +468,10 @@ describe("practice path titles", () => {
   });
 });
 
+// These two build thousands of rounds and take 4 to 5 seconds on a CI runner,
+// right at Vitest's 5 second default, so they failed CI at random.
+const SLOW_TEST_MS = 30_000;
+
 /**
  * A round never asks the same line twice while its stage has lines it has not
  * asked. "Soy de Estados Unidos." came up as a scene and then as "How do you
@@ -495,7 +499,7 @@ describe.each(locales)("%s rounds ask each line once", (locale) => {
         expect(unused.map((i) => i.id), `${stage.id}: "${repeated[0]}" twice`).toEqual([]);
       }
     }
-  });
+  }, SLOW_TEST_MS);
 });
 
 describe.each(locales)("%s distractors", (locale) => {
@@ -519,5 +523,5 @@ describe.each(locales)("%s distractors", (locale) => {
         }
       }
     }
-  });
+  }, SLOW_TEST_MS);
 });
